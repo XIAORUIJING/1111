@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明灯论坛</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 1200px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #20537A;
+            color: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .nav-links {
+            display: flex;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            font-size: 16px;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* 主要内容区样式 */
+        .main-content {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        
+        .forum-section {
+            flex: 3;
+        }
+        
+        .sidebar {
+            flex: 1;
+            background-color: white;
+            border-radius: 5px;
+            padding: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        /* 帖子卡片样式 */
+        .post-card {
+            background-color: white;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .post-header {
+            background-color: #1E90FF;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .post-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .post-meta {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .post-content {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* 回复样式 */
+        .reply {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .reply:last-child {
+            border-bottom: none;
+        }
+        
+        .reply-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .reply-author {
+            font-weight: bold;
+            color: #1E90FF;
+        }
+        
+        .reply-content {
+            line-height: 1.6;
+        }
+        
+        /* 侧边栏样式 */
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+        
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #1E90FF;
+            color: #20537A;
+        }
+        
+        .hot-topics li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .hot-topics a:hover {
+            color: #1E90FF;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                margin-top: 10px;
+            }
+            
+            .nav-links li {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">明灯论坛</div>
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">热搜</a></li>
+                <li><a href="#">分类</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容区 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 左侧论坛部分 -->
+            <div class="forum-section">
+                <!-- 帖子1 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-title">大家认为2018年最值得期待的技术是什么？</div>
+                        <div class="post-meta">楼主: 技术达人 • 2018-03-15</div>
+                    </div>
+                    <div class="post-content">
+                        <p>2018年已经过去几个月了，大家觉得今年最值得关注的技术趋势是什么？人工智能、区块链、还是物联网？</p>
+                        <p>我个人认为AI在各行业的应用会更加深入，特别是在医疗和金融领域。大家有什么看法？</p>
+                    </div>
+                    <!-- 回复1 -->
+                    <div class="reply">
+                        <div class="reply-header">
+                            <span class="reply-author">代码爱好者</span>
+                            <span>2018-03-15 10:23</span>
+                        </div>
+                        <div class="reply-content">
+                            我觉得区块链技术今年会有突破性发展，尤其是数字货币以外的应用场景。
+                        </div>
+                    </div>
+                    <!-- 回复2 -->
+                    <div class="reply">
+                        <div class="reply-header">
+                            <span class="reply-author">未来视角</span>
+                            <span>2018-03-15 14:47</span>
+                        </div>
+                        <div class="reply-content">
+                            5G技术值得关注，虽然商用可能要到2019年，但今年会有很多前期布局和测试。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 帖子2 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-title">分享一些2018年前端开发的新趋势</div>
+                        <div class="post-meta">楼主: 前端小能手 • 2018-04-02</div>
+                    </div>
+                    <div class="post-content">
+                        <p>2018年前端领域有很多新变化，Vue.js和React继续领跑，WebAssembly也开始受到更多关注。</p>
+                        <p>大家在实际项目中有尝试什么新技术吗？可以分享一下经验。</p>
+                    </div>
+                    <!-- 回复1 -->
+                    <div class="reply">
+                        <div class="reply-header">
+                            <span class="reply-author">设计达人</span>
+                            <span>2018-04-02 16:12</span>
+                        </div>
+                        <div class="reply-content">
+                            我觉得CSS Grid布局是2018年必须掌握的技术，彻底改变了网页布局的方式。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧侧边栏 -->
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">热门话题</div>
+                    <ul class="hot-topics">
+                        <li><a href="#">2018年技术趋势预测</a></li>
+                        <li><a href="#">人工智能实践案例</a></li>
+                        <li><a href="#">前端框架对比</a></li>
+                        <li><a href="#">区块链技术解析</a></li>
+                        <li><a href="#">移动开发新动向</a></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <div class="sidebar-title">论坛统计</div>
+                    <div class="forum-stats">
+                        <p>今日帖数: 128</p>
+                        <p>会员总数: 5,432</p>
+                        <p>在线用户: 86</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的交互功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为导航链接添加点击效果
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('导航功能演示 - 实际项目中这里会跳转到对应页面');
+                });
+            });
+            
+            // 为热门话题链接添加点击效果
+            const topicLinks = document.querySelectorAll('.hot-topics a');
+            topicLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('热门话题: ' + this.textContent);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
